@@ -6,6 +6,8 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 
+from packages_guide import build_packages, controls
+
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
 OUTPUT = ROOT / "docs" / "index.html"
@@ -61,6 +63,7 @@ def skill(item, num, category, plugins, first):
       {copy_button("command", key, "С командой", title)}
       {copy_button("link", key, "Ссылка", title)}
     </div>
+    {controls(owner or key, bool(owner))}
     <code class="permalink" hidden>{BASE_URL}#s-{key}</code>
   </div>
 </details>'''
@@ -74,6 +77,7 @@ def plugin(key, meta, names):
   <div class="plug-meta"><span class="plug-type">{escape(meta["category"])}</span><code>{key}</code></div>
   <h2>{title}</h2><p>{escape(meta["about"])}</p>
   <button type="button" data-plugin="{key}" class="inline has-js" aria-label="{caption} · {title}">{caption} {icon("arrow")}</button>
+  {controls(key, True)}
   <noscript><small>{links}</small></noscript>
 </article>'''
 
@@ -111,6 +115,7 @@ def make():
 
     js_data = {
         "groups": categories,
+        "packages": build_packages(data, SRC),
         "plugins": {key: obj["title"] for key, obj in plugins.items()},
     }
     linked = sum(map(len, by_plugin.values()))
@@ -121,7 +126,7 @@ def make():
         "LINKEDFORM": plural(linked),
         "LOGO": read("logo.svg"),
         "CSS": read("style.css"),
-        "JS": read("app.js"),
+        "JS": read("app.js") + "\n" + read("install.js"),
         "COUNT": str(len(rows)),
         "PLUGCOUNT": str(len(plugins)),
         "PLUGSKILLS": str(linked),

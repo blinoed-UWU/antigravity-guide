@@ -6,7 +6,7 @@
   </div></div>
   <div class="report-layout">
     <aside class="index"><h2 class="minor">На странице</h2><nav aria-label="Содержание инструкции">
-      <a href="#start">Первый запрос</a><a href="#commands">Как выбрать навык</a><a href="#access">Доступы</a><a href="#offline">Офлайн и ссылки</a>
+      <a href="#start">Первый запрос</a><a href="#commands">Как выбрать навык</a><a href="#install">Установка</a><a href="#access">Доступы</a><a href="#offline">Офлайн и ссылки</a>
     </nav></aside>
     <div class="story">
       <section id="start">
@@ -26,6 +26,18 @@
           <li><strong>Если команды нет в списке,</strong> проверь, установлен ли навык или соответствующий плагин в этом проекте. Открой новый диалог. При работе в CLI можно обновить список через <code>/skills reload</code>.</li>
         </ul>
         <p>Подробнее в документации Google о <a href="https://antigravity.google/docs/skills/">навыках</a>, <a href="https://antigravity.google/docs/plugins/">плагинах</a> и <a href="https://antigravity.google/docs/customization-discovery/">поиске настроек</a>.</p>
+      </section>
+      <section id="install">
+        <h2>Установка из карточки</h2>
+        <p>У 92 самостоятельных навыков есть открытые версии справочника. Каждая содержит инструкцию и пример в <code>SKILL.md</code>. Они не включают сторонние библиотеки, платные материалы или личные настройки. Ещё 41 навык входит в плагины и ставится вместе с ними.</p>
+        <ol>
+          <li><strong>С сайта.</strong> В Chromium или другом браузере с доступом к папкам нажми «Установить». Выбери папку <code>~/.gemini/config/skills</code> для навыков или <code>~/.gemini/config/plugins</code> для Local Workbench. На Linux скрытые папки можно показать через <kbd>Ctrl</kbd> + <kbd>H</kbd>. Дай доступ только к нужной папке. Для следующих установок этого типа хватит одного нажатия.</li>
+          <li><strong>Через ZIP.</strong> Если выбор папки недоступен, скачай и проверь архив. Извлеки папку с именем пакета в соответствующий каталог выше. Проверь, что сразу внутри неё лежит <code>SKILL.md</code> или <code>plugin.json</code>. Сохрани свою версию, если она уже есть.</li>
+          <li><strong>Из магазина.</strong> Восемь плагинов открываются в Antigravity. Проверь автора и подтверди установку в приложении. Для Agy Powertools доступна страница релиза автора.</li>
+          <li><strong>С этого компьютера · KDE.</strong> Этот режим работает после <a href="https://github.com/blinoed-UWU/antigravity-guide#linux-kde">настройки локальных копий</a>. Разреши браузеру открыть установщик, проверь имя и подтверди восстановление отсутствующего пакета. Если папка уже есть, она останется без изменений.</li>
+        </ol>
+        <p>Local Workbench содержит семь навыков и открытые скрипты Python. Для диагностики требуется PyYAML, для таблиц XLSX нужен openpyxl. Установщик не запускает скрипты и не меняет разрешения сервисов. <a href="https://github.com/blinoed-UWU/antigravity-guide/tree/main/src/local-workbench">Посмотреть файлы плагина</a>.</p>
+        <p>Сайт хранит выбранные папки только в памяти вкладки. «Забыть папки» очищает ссылки на них. Разрешения браузера можно отозвать в настройках сайта. После установки открой новый диалог в Antigravity и проверь меню <code>/</code>.</p>
       </section>
       <section id="access">
         <h2>Доступы и проверка результата</h2>

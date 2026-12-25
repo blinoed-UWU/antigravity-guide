@@ -37,11 +37,22 @@
 </div>
 </header>
 <main id="workarea" class="frame" tabindex="-1">
+<div id="install-options" class="has-js">
+  <div class="methods">
+    <label for="method">Установка</label>
+    <select id="method">
+      <option value="web">С сайта</option>
+      <option value="local">С этого компьютера · KDE</option>
+    </select>
+    <button type="button" class="inline" hidden id="disconnect">Забыть папки</button>
+    <a href="#install" id="method-help">Настройка</a>
+  </div>
+</div>
 <section id="skills" class="view" aria-labelledby="mainTitle">
 <div class="intro">
 <div><p class="kicker">__COUNT__ __SKILLFORM__ <span>·</span> __PLUGCOUNT__ __PLUGINFORM__</p>
 <h1 id="mainTitle" tabindex="-1">Что нужно сделать?</h1>
-<p class="intro-text">Найди задачу, скопируй пример в&nbsp;Antigravity и&nbsp;добавь свои условия.</p></div>
+<p class="intro-text">Найди задачу, установи навык или скопируй готовый запрос в&nbsp;Antigravity.</p></div>
 </div>
 <div class="search-panel has-js">
 <div class="search-field">
@@ -86,7 +97,7 @@ __SKILLS__
 <div class="intro"><div>
 <p class="kicker">__PLUGCOUNT__ __PLUGINFORM__ <span>·</span> __PLUGSKILLS__ __LINKEDFORM__</p>
 <h1 id="pluginTitle" tabindex="-1">Плагины</h1>
-<p class="intro-text">Выбери плагин, чтобы увидеть его навыки и примеры запросов. Доступность команд зависит от установки и подключения сервисов.</p>
+<p class="intro-text">Выбери плагин или посмотри, какие навыки в него входят. Доступ к сервисам подключается отдельно.</p>
 </div></div>
 <div class="grid-plugins">__PLUGINS__</div>
 <p class="footnote">Некоторые навыки относятся к авторским подборкам. Если команды нет в Antigravity, используй текст без неё. <a href="#commands">Как выбрать навык</a></p>

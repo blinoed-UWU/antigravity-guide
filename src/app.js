@@ -301,7 +301,7 @@
       search.select();
     };
   const views = $$(".view");
-  const areas = ["start", "commands", "access", "offline"];
+  const areas = ["start", "commands", "install", "access", "offline"];
   function route(focus = false) {
     const name = location.hash.slice(1);
     if ((name === "top" || name === "workarea") && active) return;

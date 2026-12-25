@@ -1256,3 +1256,106 @@ footer span a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
+
+/* Installation options and package controls */
+.methods,
+.installer .online,
+.installer .local {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+}
+.methods {
+  margin-top: 20px;
+  font-size: .91rem;
+  color: var(--sub);
+}
+.methods select {
+  max-width: 100%;
+  padding: 6px 28px 6px 12px;
+  min-height: 38px;
+  font-size: .94rem;
+}
+.methods a, .installer .how {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+}
+#install-options + .view .intro {
+  margin-top: 24px;
+}
+.js .installer.has-js:not([hidden]) {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+}
+.installer {
+  position: relative;
+  color: var(--sub);
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: 15px;
+  width: 100%;
+  min-width: 0;
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
+.installer .online, .installer .local {
+  flex: 1 1 24rem;
+}
+.installer small {
+  width: 100%;
+  line-height: 1.5;
+  font-size: .86rem;
+}
+.installer small code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--sub);
+  font-size: .81rem;
+}
+.install {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 43px;
+  color: var(--teal);
+  text-decoration: none;
+  border: 1px solid var(--teal);
+  background: var(--pale);
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.install::before {
+  content: "";
+  flex: 0 0 16px;
+  height: 16px;
+  background: currentColor;
+  clip-path: polygon(43% 0,57% 0,57% 55%,80% 32%,90% 42%,50% 82%,10% 42%,20% 32%,43% 55%,43% 0,0 0,0 87%,100% 87%,100% 100%,0 100%,0 0);
+}
+.install:hover {
+  background: var(--accent);
+  color: var(--on);
+}
+.install-note:not(:empty) {
+  flex-basis: 100%;
+  padding: 9px 12px;
+  background: var(--hi);
+  color: var(--ink);
+  border-radius: 6px;
+}
+.plugin .installer .how {
+  font-size: .86rem;
+}
+@media (max-width: 520px) {
+  .methods { gap: 5px 12px; }
+  .methods label { flex-basis: 100%; }
+  .methods select { font-size: .88rem; }
+  .install { min-height: 45px; font-size: .9rem; }
+  .installer .online { gap: 5px 12px; }
+}
